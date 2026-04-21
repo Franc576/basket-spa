@@ -19,56 +19,74 @@ const jugadores = [
     {
         id: 1,
         nombre: 'Marc Sánchez',
+        dorsal: 7,
         categoria: 'Senior',
-        puntos: 18.5,
-        rebotes: 7.2,
-        asistencias: 3.8,
+        posicion: 'Base',
         imagen: 'https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?w=400&h=400&fit=crop'
     },
     {
         id: 2,
         nombre: 'Laura Martínez',
+        dorsal: 12,
         categoria: 'Senior',
-        puntos: 16.2,
-        rebotes: 5.9,
-        asistencias: 4.1,
+        posicion: 'Ala',
         imagen: 'https://images.unsplash.com/photo-1518611505868-48510604f0bb?w=400&h=400&fit=crop'
     },
     {
         id: 3,
         nombre: 'David Ruiz',
+        dorsal: 23,
         categoria: 'Junior',
-        puntos: 14.7,
-        rebotes: 8.5,
-        asistencias: 2.3,
+        posicion: 'Pívot',
         imagen: 'https://images.unsplash.com/photo-1552108502-cfea89d128cb?w=400&h=400&fit=crop'
     },
     {
         id: 4,
         nombre: 'Carlos López',
+        dorsal: 15,
         categoria: 'Junior',
-        puntos: 12.9,
-        rebotes: 6.1,
-        asistencias: 5.6,
+        posicion: 'Escolta',
         imagen: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=400&fit=crop'
     },
     {
         id: 5,
         nombre: 'Álex Torres',
+        dorsal: 9,
         categoria: 'Cadete',
-        puntos: 10.3,
-        rebotes: 4.8,
-        asistencias: 3.2,
+        posicion: 'Base',
         imagen: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop'
     },
     {
         id: 6,
         nombre: 'Paula García',
+        dorsal: 18,
         categoria: 'Cadete',
-        puntos: 9.8,
-        rebotes: 4.2,
-        asistencias: 2.9,
+        posicion: 'Ala-Pívot',
         imagen: 'https://images.unsplash.com/photo-1520134556059-a21f994bb6a2?w=400&h=400&fit=crop'
+    },
+    {
+        id: 7,
+        nombre: 'Javier Gómez',
+        dorsal: 5,
+        categoria: 'Senior',
+        posicion: 'Escolta',
+        imagen: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=400&fit=crop'
+    },
+    {
+        id: 8,
+        nombre: 'Sofía Ibáñez',
+        dorsal: 21,
+        categoria: 'Junior',
+        posicion: 'Ala',
+        imagen: 'https://images.unsplash.com/photo-1516217343722-3c4f7a8c5f4a?w=400&h=400&fit=crop'
+    },
+    {
+        id: 9,
+        nombre: 'Roberto Ferrer',
+        dorsal: 11,
+        categoria: 'Cadete',
+        posicion: 'Pívot',
+        imagen: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=400&fit=crop'
     }
 ];
 
