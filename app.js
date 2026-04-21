@@ -1,15 +1,168 @@
-import { Header, JugadorCard } from './components.js';
+/**
+ * CONTROLADOR: Lógica y gestión del DOM
+ * Regla: Este es el ÚNICO lugar donde manipulamos el DOM
+ * Aquí van los event listeners y la lógica de filtrado
+ */
 
-function main() {
-    const root = document.getElementById('app');
+import {
+    createHeader,
+    createHero,
+    createFilterBar,
+    createPlayerCard
+} from './components.js';
 
-    // Creamos el contenido
-    const headerHTML = Header("NBA Stats - Temporada 2026");
-    const jugador1 = JugadorCard("LeBron James", 25);
-    const jugador2 = JugadorCard("Stephen Curry", 30);
+/**
+ * MODELO: Base de datos de jugadores con imágenes reales
+ * Imágenes de Unsplash para máxima calidad
+ */
+const jugadores = [
+    {
+        id: 1,
+        nombre: 'Marc Sánchez',
+        categoria: 'Senior',
+        puntos: 18.5,
+        rebotes: 7.2,
+        asistencias: 3.8,
+        imagen: 'https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?w=400&h=400&fit=crop'
+    },
+    {
+        id: 2,
+        nombre: 'Laura Martínez',
+        categoria: 'Senior',
+        puntos: 16.2,
+        rebotes: 5.9,
+        asistencias: 4.1,
+        imagen: 'https://images.unsplash.com/photo-1518611505868-48510604f0bb?w=400&h=400&fit=crop'
+    },
+    {
+        id: 3,
+        nombre: 'David Ruiz',
+        categoria: 'Junior',
+        puntos: 14.7,
+        rebotes: 8.5,
+        asistencias: 2.3,
+        imagen: 'https://images.unsplash.com/photo-1552108502-cfea89d128cb?w=400&h=400&fit=crop'
+    },
+    {
+        id: 4,
+        nombre: 'Carlos López',
+        categoria: 'Junior',
+        puntos: 12.9,
+        rebotes: 6.1,
+        asistencias: 5.6,
+        imagen: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=400&fit=crop'
+    },
+    {
+        id: 5,
+        nombre: 'Álex Torres',
+        categoria: 'Cadete',
+        puntos: 10.3,
+        rebotes: 4.8,
+        asistencias: 3.2,
+        imagen: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop'
+    },
+    {
+        id: 6,
+        nombre: 'Paula García',
+        categoria: 'Cadete',
+        puntos: 9.8,
+        rebotes: 4.2,
+        asistencias: 2.9,
+        imagen: 'https://images.unsplash.com/photo-1520134556059-a21f994bb6a2?w=400&h=400&fit=crop'
+    }
+];
 
-    // Lo pintamos todo
-    root.innerHTML = headerHTML + jugador1 + jugador2;
+/**
+ * Datos del próximo partido
+ */
+const proximoPartido = {
+    rival: 'CB Marratxí',
+    fecha: '25 de abril de 2026',
+    hora: '19:00',
+    ubicacion: 'Pavelló Sant Josep Obrer'
+};
+
+/**
+ * Obtiene las categorías únicas ordenadas
+ * @returns {Array<string>} Array de categorías
+ */
+function getCategorias() {
+    const cats = new Set(jugadores.map(j => j.categoria));
+    return Array.from(cats).sort();
 }
 
-main();
+/**
+ * Filtra los jugadores según la categoría
+ * @param {Array} players - Array de jugadores
+ * @param {string} categoria - Categoría a filtrar
+ * @returns {Array} Jugadores filtrados
+ */
+function filtrarJugadores(players, categoria) {
+    if (categoria === 'todos') {
+        return players;
+    }
+    return players.filter(p => p.categoria === categoria);
+}
+
+/**
+ * RENDERIZA LA APLICACIÓN
+ * Función principal que construye el HTML y añade los event listeners
+ * @param {Array} jugadoresFiltrados - Jugadores a mostrar
+ */
+function render(jugadoresFiltrados) {
+    const app = document.getElementById('app');
+    if (!app) return;
+
+    // Generar componentes como strings (funciones puras)
+    const header = createHeader();
+    const hero = createHero(proximoPartido);
+    const filterBar = createFilterBar(getCategorias());
+    const playerCards = jugadoresFiltrados
+        .map(jugador => createPlayerCard(jugador))
+        .join('');
+
+    // Construir HTML completo
+    const html = `
+        ${header}
+        ${hero}
+        <main class="main-content">
+            ${filterBar}
+            <section class="players-section">
+                <div class="players-grid">
+                    ${playerCards}
+                </div>
+            </section>
+        </main>
+    `;
+
+    // ÚNICA manipulación del DOM
+    app.innerHTML = html;
+
+    // Añadir event listeners a los botones de filtro
+    const filterButtons = app.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            // Actualizar estado activo de botones
+            filterButtons.forEach(b => b.classList.remove('active'));
+            e.target.classList.add('active');
+
+            // Obtener categoría y filtrar
+            const categoria = e.target.dataset.category;
+            const filtered = filtrarJugadores(jugadores, categoria);
+
+            // Re-renderizar con nuevos datos
+            render(filtered);
+        });
+    });
+}
+
+/**
+ * INICIALIZACIÓN DE LA APP
+ */
+function main() {
+    // Renderizar todos los jugadores al inicio
+    render(jugadores);
+}
+
+// Ejecutar cuando el DOM esté listo
+document.addEventListener('DOMContentLoaded', main);
