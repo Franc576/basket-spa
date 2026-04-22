@@ -22,7 +22,7 @@ const jugadores = [
         dorsal: 7,
         categoria: 'Senior',
         posicion: 'Base',
-        imagen: 'https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600'
     },
     {
         id: 2,
@@ -30,7 +30,7 @@ const jugadores = [
         dorsal: 12,
         categoria: 'Senior',
         posicion: 'Ala',
-        imagen: 'https://images.unsplash.com/photo-1518611505868-48510604f0bb?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1519861531153-f751f9246bd1?w=600'
     },
     {
         id: 3,
@@ -38,7 +38,7 @@ const jugadores = [
         dorsal: 23,
         categoria: 'Junior',
         posicion: 'Pívot',
-        imagen: 'https://images.unsplash.com/photo-1552108502-cfea89d128cb?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1504450758481-7338eba7524a?w=600'
     },
     {
         id: 4,
@@ -46,7 +46,7 @@ const jugadores = [
         dorsal: 15,
         categoria: 'Junior',
         posicion: 'Escolta',
-        imagen: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1515523110800-9415d13b84a8?w=600'
     },
     {
         id: 5,
@@ -54,7 +54,7 @@ const jugadores = [
         dorsal: 9,
         categoria: 'Cadete',
         posicion: 'Base',
-        imagen: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=600'
     },
     {
         id: 6,
@@ -62,7 +62,7 @@ const jugadores = [
         dorsal: 18,
         categoria: 'Cadete',
         posicion: 'Ala-Pívot',
-        imagen: 'https://images.unsplash.com/photo-1520134556059-a21f994bb6a2?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1466193341027-56e68017ee2d?w=600'
     },
     {
         id: 7,
@@ -70,7 +70,7 @@ const jugadores = [
         dorsal: 5,
         categoria: 'Senior',
         posicion: 'Escolta',
-        imagen: 'https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1546519638-68e109498ffc?w=600'
     },
     {
         id: 8,
@@ -78,15 +78,7 @@ const jugadores = [
         dorsal: 21,
         categoria: 'Junior',
         posicion: 'Ala',
-        imagen: 'https://images.unsplash.com/photo-1516217343722-3c4f7a8c5f4a?w=400&h=400&fit=crop'
-    },
-    {
-        id: 9,
-        nombre: 'Roberto Ferrer',
-        dorsal: 11,
-        categoria: 'Cadete',
-        posicion: 'Pívot',
-        imagen: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=400&fit=crop'
+        imagen: 'https://images.unsplash.com/photo-1519861531153-f751f9246bd1?w=600'
     }
 ];
 
